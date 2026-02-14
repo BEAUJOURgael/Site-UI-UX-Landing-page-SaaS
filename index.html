@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>NovaFlow — Automatisez votre quotidien</title>
+  <style>
+    :root{
+      --bg:#0b0f19;
+      --card:#11182a;
+      --muted:#a8b0c2;
+      --text:#eef2ff;
+      --brand:#7c5cff;
+      --brand2:#22c55e;
+      --stroke: rgba(255,255,255,.10);
+      --shadow: 0 20px 60px rgba(0,0,0,.35);
+      --r: 18px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial;
+      color:var(--text);
+      background:
+        radial-gradient(900px 450px at 10% 10%, rgba(124,92,255,.30), transparent 55%),
+        radial-gradient(700px 380px at 90% 20%, rgba(34,197,94,.20), transparent 55%),
+        linear-gradient(180deg, #060812 0%, var(--bg) 100%);
+    }
+    a{color:inherit;text-decoration:none}
+    .container{max-width:1120px;margin:0 auto;padding:22px}
+    header{
+      position:sticky;top:0;z-index:10;
+      backdrop-filter: blur(10px);
+      background: rgba(6,8,18,.55);
+      border-bottom:1px solid var(--stroke);
+    }
+    .nav{display:flex;align-items:center;justify-content:space-between;gap:14px}
+    .brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.2px}
+    .logo{
+      width:34px;height:34px;border-radius:12px;
+      background: linear-gradient(135deg, var(--brand), #4dd6ff);
+      box-shadow: 0 10px 22px rgba(124,92,255,.35);
+    }
+    .links{display:flex;gap:18px;align-items:center}
+    .links a{opacity:.85}
+    .links a:hover{opacity:1}
+    .btn{
+      border:1px solid var(--stroke);
+      background: rgba(255,255,255,.06);
+      padding:10px 14px;border-radius:12px;
+      display:inline-flex;align-items:center;gap:10px;
+      transition:.2s transform,.2s background;
+    }
+    .btn:hover{transform: translateY(-1px); background: rgba(255,255,255,.10)}
+    .btn.primary{
+      background: linear-gradient(135deg, var(--brand), #4dd6ff);
+      border-color: transparent;
+      color:#0b0f19;
+      font-weight:800;
+    }
+    .btn.primary:hover{filter:saturate(1.05); transform: translateY(-2px)}
+    .hero{
+      padding:46px 0 26px;
+      display:grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap:26px;
+      align-items:center;
+    }
+    .badge{
+      display:inline-flex;gap:10px;align-items:center;
+      padding:8px 12px;border-radius:999px;
+      background: rgba(255,255,255,.06);
+      border:1px solid var(--stroke);
+      color:var(--muted);
+      width:max-content;
+    }
+    .dot{width:8px;height:8px;border-radius:99px;background:var(--brand2);box-shadow:0 0 0 6px rgba(34,197,94,.15)}
+    h1{margin:14px 0 10px;font-size:44px;line-height:1.05}
+    .lead{color:var(--muted);font-size:16px;line-height:1.6;margin:0 0 18px}
+    .cta{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:10px}
+    .mini{
+      color:var(--muted);font-size:13px;
+      display:flex;gap:10px;align-items:center;
+    }
+    .mini strong{color:var(--text)}
+    .card{
+      background: rgba(17,24,42,.7);
+      border:1px solid var(--stroke);
+      border-radius: var(--r);
+      box-shadow: var(--shadow);
+    }
+    .mock{
+      padding:16px;
+      position:relative;
+      overflow:hidden;
+    }
+    .mock::before{
+      content:"";
+      position:absolute;inset:-120px -80px auto auto;
+      width:240px;height:240px;border-radius:50%;
+      background: radial-gradient(circle at 30% 30%, rgba(124,92,255,.55), transparent 60%);
+      filter: blur(1px);
+    }
+    .panel{
+      display:grid;gap:12px
+    }
+    .topbar{
+      display:flex;justify-content:space-between;align-items:center;
+      padding:12px 14px;border-radius:14px;
+      background: rgba(255,255,255,.06); border:1px solid var(--stroke);
+    }
+    .search{
+      display:flex;align-items:center;gap:10px;
+      background: rgba(0,0,0,.18); border:1px solid var(--stroke);
+      padding:10px 12px;border-radius:12px;flex:1;max-width:360px;
+      color:var(--muted);
+    }
+    .kpi{
+      display:grid;grid-template-columns: repeat(3, 1fr);
+      gap:12px;
+    }
+    .kpi .item{padding:14px;border-radius:14px;background: rgba(255,255,255,.06);border:1px solid var(--stroke)}
+    .kpi .item h3{margin:0;font-size:14px;color:var(--muted);font-weight:600}
+    .kpi .item p{margin:8px 0 0;font-size:22px;font-weight:900}
+    .list{
+      padding:14px;border-radius:14px;background: rgba(255,255,255,.06);border:1px solid var(--stroke)
+    }
+    .row{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.07)}
+    .row:last-child{border-bottom:0}
+    .pill{
+      padding:6px 10px;border-radius:999px;font-size:12px;
+      background: rgba(124,92,255,.18); border:1px solid rgba(124,92,255,.35);
+    }
+    .section{padding:26px 0}
+    .grid3{display:grid;grid-template-columns: repeat(3,1fr);gap:14px}
+    .feature{padding:16px}
+    .feature h3{margin:10px 0 6px}
+    .feature p{margin:0;color:var(--muted);line-height:1.6}
+    .icon{
+      width:40px;height:40px;border-radius:14px;
+      background: rgba(255,255,255,.06);
+      border:1px solid var(--stroke);
+      display:grid;place-items:center;
+    }
+    footer{padding:26px 0;color:var(--muted);border-top:1px solid var(--stroke);margin-top:30px}
+    .toast{
+      position:fixed;bottom:16px;left:50%;transform:translateX(-50%);
+      background: rgba(17,24,42,.92);
+      border:1px solid var(--stroke);
+      padding:12px 14px;border-radius:14px;
+      color:var(--text);
+      display:none; gap:10px; align-items:flex-start;
+      max-width:min(520px, calc(100% - 24px));
+      box-shadow: var(--shadow);
+    }
+    .toast small{color:var(--muted);display:block;margin-top:2px}
+    .toast .x{margin-left:auto;cursor:pointer;opacity:.8}
+    .toast .x:hover{opacity:1}
+    @media (max-width: 940px){
+      .hero{grid-template-columns:1fr; padding-top:26px}
+      h1{font-size:36px}
+      .grid3{grid-template-columns:1fr}
+      .kpi{grid-template-columns:1fr}
+      .links{display:none}
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="container nav">
+    <a class="brand" href="#">
+      <span class="logo" aria-hidden="true"></span>
+      <span>NovaFlow</span>
+    </a>
+    <nav class="links" aria-label="Navigation">
+      <a href="#features">Fonctionnalités</a>
+      <a href="#pricing">Tarifs</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <div style="display:flex;gap:10px;align-items:center">
+      <a class="btn" href="#pricing">Voir les tarifs</a>
+      <button class="btn primary" id="tryBtn" type="button">Essayer gratuitement</button>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <section class="hero">
+    <div>
+      <div class="badge"><span class="dot"></span> Nouveau : rapports automatiques hebdo</div>
+      <h1>Moins de clics. <br/>Plus de résultats.</h1>
+      <p class="lead">
+        NovaFlow centralise vos tâches, vos rappels et vos rapports dans un espace clair.
+        Une UI propre, des parcours courts, et des actions rapides.
+      </p>
+      <div class="cta">
+        <button class="btn primary" id="ctaBtn" type="button">Démarrer en 30 secondes</button>
+        <a class="btn" href="#features">Découvrir</a>
+        <div class="mini">⭐ <strong>4,9/5</strong> (1 200 avis)</div>
+      </div>
+    </div>
+
+    <div class="card mock" aria-label="Aperçu interface">
+      <div class="panel">
+        <div class="topbar">
+          <div class="search">🔎 Rechercher une tâche…</div>
+          <div style="display:flex;gap:10px;align-items:center">
+            <span class="pill">Pro</span>
+            <span style="opacity:.8">👤</span>
+          </div>
+        </div>
+        <div class="kpi">
+          <div class="item"><h3>Tâches</h3><p>24</p></div>
+          <div class="item"><h3>Automations</h3><p>7</p></div>
+          <div class="item"><h3>Temps gagné</h3><p>3h</p></div>
+        </div>
+        <div class="list">
+          <div class="row"><span>🧾 Générer le rapport</span><span class="pill">Aujourd’hui</span></div>
+          <div class="row"><span>📌 Relancer le client</span><span class="pill">Demain</span></div>
+          <div class="row"><span>🧠 Planifier la semaine</span><span class="pill">Vendredi</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="features" class="section">
+    <div class="grid3">
+      <div class="card feature">
+        <div class="icon">⚡</div>
+        <h3>Actions rapides</h3>
+        <p>Un clic = une action. Pas de menus infinis. UX pensée pour aller droit au but.</p>
+      </div>
+      <div class="card feature">
+        <div class="icon">🧭</div>
+        <h3>Parcours clair</h3>
+        <p>Navigation simple, hiérarchie visuelle, textes courts : l’info se lit vite.</p>
+      </div>
+      <div class="card feature">
+        <div class="icon">🔒</div>
+        <h3>Confiance & sécurité</h3>
+        <p>Composants cohérents, feedback instantané, micro-interactions rassurantes.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="pricing" class="section">
+    <div class="grid3">
+      <div class="card feature">
+        <h3>Starter</h3>
+        <p style="margin:6px 0 12px;color:var(--muted)">Pour tester la méthode</p>
+        <p style="font-size:28px;font-weight:900;margin:0">0€</p>
+        <p style="color:var(--muted);line-height:1.6">3 projets · 30 tâches · Support communauté</p>
+        <button class="btn" style="margin-top:10px" type="button" onclick="toast('Starter', 'Compte créé (démo).')">Choisir</button>
+      </div>
+      <div class="card feature" style="border-color: rgba(124,92,255,.55)">
+        <h3>Pro</h3>
+        <p style="margin:6px 0 12px;color:var(--muted)">Le meilleur équilibre</p>
+        <p style="font-size:28px;font-weight:900;margin:0">9€</p>
+        <p style="color:var(--muted);line-height:1.6">Projets illimités · Automations · Exports</p>
+        <button class="btn primary" style="margin-top:10px" type="button" onclick="toast('Pro', 'Paiement simulé (démo).')">Passer Pro</button>
+      </div>
+      <div class="card feature">
+        <h3>Team</h3>
+        <p style="margin:6px 0 12px;color:var(--muted)">Pour équipes</p>
+        <p style="font-size:28px;font-weight:900;margin:0">19€</p>
+        <p style="color:var(--muted);line-height:1.6">Rôles · Historique · Espaces partagés</p>
+        <button class="btn" style="margin-top:10px" type="button" onclick="toast('Team', 'Demande envoyée (démo).')">Contact</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" class="section">
+    <div class="card feature">
+      <h3>FAQ</h3>
+      <p class="lead" style="margin-top:6px">Petit exemple UX : accordéon accessible.</p>
+
+      <details style="padding:10px 0;border-top:1px solid rgba(255,255,255,.08)">
+        <summary style="cursor:pointer;font-weight:700">Est-ce responsive ?</summary>
+        <p style="color:var(--muted);line-height:1.6;margin:10px 0 0">Oui, la grille passe en 1 colonne sur mobile.</p>
+      </details>
+      <details style="padding:10px 0;border-top:1px solid rgba(255,255,255,.08)">
+        <summary style="cursor:pointer;font-weight:700">C’est prêt à personnaliser ?</summary>
+        <p style="color:var(--muted);line-height:1.6;margin:10px 0 0">Change le nom, les couleurs et les textes : tout est dans le fichier.</p>
+      </details>
+      <details style="padding:10px 0;border-top:1px solid rgba(255,255,255,.08)">
+        <summary style="cursor:pointer;font-weight:700">Il y a du feedback utilisateur ?</summary>
+        <p style="color:var(--muted);line-height:1.6;margin:10px 0 0">Oui : toasts + micro-interactions sur les boutons.</p>
+      </details>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container" style="padding:0">
+      © <span id="y"></span> NovaFlow — UI/UX template
+    </div>
+  </footer>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite">
+  <div>✅ <strong id="toastTitle"></strong><small id="toastMsg"></small></div>
+  <div class="x" id="toastClose" aria-label="Fermer">✕</div>
+</div>
+
+<script>
+  const t = document.getElementById('toast');
+  const tt = document.getElementById('toastTitle');
+  const tm = document.getElementById('toastMsg');
+  const close = document.getElementById('toastClose');
+
+  function toast(title, msg){
+    tt.textContent = title;
+    tm.textContent = msg;
+    t.style.display = 'flex';
+    clearTimeout(window.__to);
+    window.__to = setTimeout(()=> t.style.display='none', 3000);
+  }
+
+  close.addEventListener('click', () => t.style.display='none');
+
+  document.getElementById('ctaBtn').addEventListener('click', () =>
+    toast('Essai', 'On imagine ici une inscription (démo).')
+  );
+  document.getElementById('tryBtn').addEventListener('click', () =>
+    toast('Bienvenue', 'Ton essai gratuit est lancé (démo).')
+  );
+
+  document.getElementById('y').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
